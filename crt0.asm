@@ -47,6 +47,7 @@ _abort:
 	.export	_interruptCount
 interrupt:
 	inc	_interruptCount
+	ldaa	$EF00	; IACK
 	rti
 	.bss
 _interruptCount:	.byte	0
